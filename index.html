@@ -14,6 +14,7 @@
       #container {
         display: flex;
         height: 100vh;
+        height: 100dvh;
         flex-direction: row;
       }
       #map {
@@ -24,6 +25,7 @@
       /* ★PC版：幅を広げてフレックスの縦並びに設定 */
       #panel {
         width: 500px;
+        touch-action: pan-y;
         background-color: #ffffff;
         box-shadow: 2px 0 5px rgba(0,0,0,0.1);
         box-sizing: border-box;
@@ -77,6 +79,24 @@
         width: 16px;
         height: 16px;
       }
+      .control-item.is-disabled,
+      .control-item.is-disabled label,
+      .control-item.is-disabled input {
+        color: #999;
+        cursor: not-allowed;
+      }
+      .control-item.is-disabled input {
+        flex-shrink: 0;
+      }
+      .control-item.is-disabled label {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .control-item.is-disabled small {
+        display: inline-block;
+        margin-left: 4px;
+        font-size: 11px;
+      }
       label {
         font-size: 14px;
         cursor: pointer;
@@ -124,7 +144,7 @@
       }
     </style>
     <!-- Google Maps JavaScript API の読み込み（高速非同期ロード版） -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAtS9PympKieGJ8LvpIbqFn0A8l0AkJ7Qc&callback=initMap&v=weekly&libraries=marker" async defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAtS9PympKieGJ8LvpIbqFn0A8l0AkJ7Qc&callback=initMap&v=weekly&libraries=marker" defer></script>
   </head>
   <body>
     <div id="container">
@@ -150,26 +170,26 @@
             <!-- 【グループ1：スポット種別】（OR条件） ※上に入れ替えたわよ！ -->
             <div class="control-group">
               <strong>スポット種別</strong>
-              <div class="control-item"><input type="checkbox" id="tag-region" checked /><label for="tag-region">区の塗り分け</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-photo" checked /><label for="tag-photo">フォトスポット</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-intersection" checked /><label for="tag-intersection">交差点</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-crossing" checked /><label for="tag-crossing">交差道路</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-restaurant" checked /><label for="tag-restaurant">おすすめ飲食店</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-station" checked /><label for="tag-station">周辺駅</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-region" checked /><label for="tag-region">区の塗り分け</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-photo" checked /><label for="tag-photo">フォトスポット</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-intersection" checked /><label for="tag-intersection">交差点</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-crossing" checked /><label for="tag-crossing">交差道路</label></div>
+              <div class="control-item is-disabled"><input type="checkbox" autocomplete="off" id="tag-restaurant" disabled /><label for="tag-restaurant">おすすめ飲食店<small>未実装！</small></label></div>
+              <div class="control-item is-disabled"><input type="checkbox" autocomplete="off" id="tag-station" disabled /><label for="tag-station">周辺駅<small>未実装！</small></label></div>
             </div>
 
             <!-- 【グループ2：エリア】（OR条件） -->
             <div class="control-group">
               <strong>所在区（エリア）</strong>
-              <div class="control-item"><input type="checkbox" id="tag-minato" checked /><label for="tag-minato">港区</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-shibuya" checked /><label for="tag-shibuya">渋谷区</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-shinjuku" checked /><label for="tag-shinjuku">新宿区</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-toshima" checked /><label for="tag-toshima">豊島区</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-kita" checked /><label for="tag-kita">北区</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-arakawa" checked /><label for="tag-arakawa">荒川区</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-taitou" checked /><label for="tag-taitou">台東区</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-sumida" checked /><label for="tag-sumida">墨田区</label></div>
-              <div class="control-item"><input type="checkbox" id="tag-koutou" checked /><label for="tag-koutou">江東区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-minato" checked /><label for="tag-minato">港区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-shibuya" checked /><label for="tag-shibuya">渋谷区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-shinjuku" checked /><label for="tag-shinjuku">新宿区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-toshima" checked /><label for="tag-toshima">豊島区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-kita" checked /><label for="tag-kita">北区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-arakawa" checked /><label for="tag-arakawa">荒川区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-taitou" checked /><label for="tag-taitou">台東区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-sumida" checked /><label for="tag-sumida">墨田区</label></div>
+              <div class="control-item"><input type="checkbox" autocomplete="off" id="tag-koutou" checked /><label for="tag-koutou">江東区</label></div>
             </div>
             
           </div>
@@ -186,6 +206,17 @@
       let activeAreas = [];
       let activeCategories = [];
       let selectedFeatureName = null;
+      let requestedAreas = [];
+      const loadedAreaBounds = {};
+      let userMovedMap = false;
+      let fittingBounds = false;
+      let cameraInput = false;
+
+      const panel = document.getElementById('panel');
+      panel.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
+      panel.addEventListener('touchmove', event => {
+        if (event.touches.length >= 2) event.preventDefault();
+      }, { passive: false });
 
       const regionColors = {
         "minato": "#efbb57",
@@ -258,11 +289,29 @@
         map = new Map(document.getElementById("map"), {
           center: { lat: 35.700, lng: 139.740 },
           zoom: 12,
+          isFractionalZoomEnabled: true,
           mapId: "fb56929676bfd00eebae2174",
           mapTypeControl: false,
         });
 
         map.addListener('click', clearInfo);
+        map.addListener('dragstart', () => { userMovedMap = true; });
+        map.addListener('zoom_changed', () => {
+          if (!fittingBounds || cameraInput) userMovedMap = true;
+        });
+        map.addListener('idle', () => {
+          fittingBounds = false;
+          cameraInput = false;
+        });
+        // 自動調整中でも、地図を自分で操作したらそちらを優先するわ！
+        ['pointerdown', 'touchstart', 'wheel', 'dblclick', 'keydown'].forEach(type => {
+          map.getDiv().addEventListener(type, () => { cameraInput = true; }, { capture: true, passive: true });
+        });
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(fitRequestedAreas, 150);
+        });
 
         mapDataLayer = new google.maps.Data({ map: map });
         meijiLayer = new google.maps.Data({ map: map });
@@ -270,29 +319,49 @@
         meijiLayer.setStyle(getMeijiStyle);
 
         const geoJsonConfigs = [
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/crossing_w.geojson", categoryTag: "crossing" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/meijidori.geojson", isMeijiLine: true },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/minato.geojson", areaTag: "minato", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/shibuya.geojson", areaTag: "shibuya", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/shinjuku.geojson", areaTag: "shinjuku", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/toshima.geojson", areaTag: "toshima", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/kita.geojson", areaTag: "kita", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/arakawa.geojson", areaTag: "arakawa", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/taitou.geojson", areaTag: "taitou", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/sumida.geojson", areaTag: "sumida", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/koutou.geojson", areaTag: "koutou", categoryTag: "region" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/02_241gal251.geojson", areaTag: "kita,arakawa", categoryTag:"photo" },
-          { url: "https://raw.githubusercontent.com/SNatsuyama/Meijidori_Map/main/02_311gal321.geojson", areaTag: "sumida", categoryTag:"photo" }
+          { url: "crossing_w.geojson", categoryTag: "crossing" },
+          { url: "meijidori.geojson", isMeijiLine: true },
+          { url: "minato.geojson", areaTag: "minato", categoryTag: "region" },
+          { url: "shibuya.geojson", areaTag: "shibuya", categoryTag: "region" },
+          { url: "shinjuku.geojson", areaTag: "shinjuku", categoryTag: "region" },
+          { url: "toshima.geojson", areaTag: "toshima", categoryTag: "region" },
+          { url: "kita.geojson", areaTag: "kita", categoryTag: "region" },
+          { url: "arakawa.geojson", areaTag: "arakawa", categoryTag: "region" },
+          { url: "taitou.geojson", areaTag: "taitou", categoryTag: "region" },
+          { url: "sumida.geojson", areaTag: "sumida", categoryTag: "region" },
+          { url: "koutou.geojson", areaTag: "koutou", categoryTag: "region" },
+          { url: "02_241gal251.geojson", areaTag: "kita,arakawa", categoryTag:"photo" },
+          { url: "02_311gal321.geojson", areaTag: "sumida", categoryTag:"photo" }
         ];
+
+        // URLパラメーターを適用！ もし area 指定があったら、明治通りを選択状態にするわ！
+        requestedAreas = applyUrlParams();
 
         geoJsonConfigs.forEach(config => {
           if (config.isMeijiLine) {
-            meijiLayer.loadGeoJson(config.url);
+            meijiLayer.loadGeoJson(config.url, null, function(features) {
+              if (!requestedAreas.length) return;
+              // 明治通りのLayerの中身をぐるっと探して...
+              features.forEach((feature) => {
+                const name = feature.getProperty("Name") || feature.getProperty("name");
+                // "明治通り"って名前のfeatureを見つけたら！
+                if (name === "明治通り" || name === "Meijidori") { // 念のため英語名も
+                  // 選ばれたことにする！
+                  selectedFeatureName = name;
+                  updateAllStyles();
+                  showInfo(name, feature.getProperty("description") || "明治通りです。");
+                }
+              });
+            });
           } else {
             mapDataLayer.loadGeoJson(config.url, null, function(features) {
-              
+              const bounds = config.categoryTag === "region" ? new google.maps.LatLngBounds() : null;
 
               features.forEach(feature => {
+                if (bounds) {
+                  const geometry = feature.getGeometry();
+                  if (geometry) geometry.forEachLatLng(latLng => bounds.extend(latLng));
+                }
                 const category = feature.getProperty("categoryTag") || config.categoryTag;
                 feature.setProperty("categoryTag", category);
 
@@ -310,6 +379,10 @@
                   feature.setProperty("regionColor", regionColors[config.areaTag]);
                 }
               });
+              if (bounds && !bounds.isEmpty()) {
+                loadedAreaBounds[config.areaTag] = bounds;
+                if (requestedAreas.includes(config.areaTag)) fitRequestedAreas();
+              }
               updateFilter();
             });
           }
@@ -351,26 +424,6 @@
         allFilters.forEach(id => {
           document.getElementById(id).addEventListener("change", updateFilter);
         });
-
-        // URLパラメーターを適用！ もし area 指定があったら、明治通りを選択状態にするわ！
-        const isAreaSelected = applyUrlParams();
-
-        if (isAreaSelected) {
-          // データが読み込まれるのをちょっとだけ待つのよ！（強引だけどこれが一番手っ取り早いわ）
-          setTimeout(() => {
-            // 明治通りのLayerの中身をぐるっと探して...
-            meijiLayer.forEach((feature) => {
-              const name = feature.getProperty("Name") || feature.getProperty("name");
-              // "明治通り"って名前のfeatureを見つけたら！
-              if (name === "明治通り" || name === "Meijidori") { // 念のため英語名も
-                // 選ばれたことにする！
-                selectedFeatureName = name;
-                updateAllStyles();
-                showInfo(name, feature.getProperty("description") || "明治通りです。");
-              }
-            });
-          }, 500); // 500ミリ秒くらい待てば大体読み込めてるはずよ！
-        }
       }
 
       function getFeatureStyle(feature) {
@@ -479,88 +532,44 @@
       }
 
     
-      // 各区がすっぽり収まる四角形（南西と北東の座標）の改訂版よ！
-      // 渋谷区の余白感を基準にして、全部の区を調整してあげたんだからね！
-      const areaBounds = {
-        // 港区（西麻布からお台場まで。海側があるから少し広いわよ）
-        "minato": { sw: { lat: 35.620, lng: 139.710 }, ne: { lat: 35.685, lng: 139.785 } },
-        // 渋谷区（繁樹のお気に入り！ これが基準ね）
-        "shibuya": { sw: { lat: 35.642, lng: 139.666 }, ne: { lat: 35.690, lng: 139.728 } },
-        // 新宿区（落合から四谷まで）
-        "shinjuku": { sw: { lat: 35.670, lng: 139.670 }, ne: { lat: 35.730, lng: 139.745 } },
-        // 豊島区（目白から駒込まで）
-        "toshima": { sw: { lat: 35.710, lng: 139.670 }, ne: { lat: 35.745, lng: 139.750 } },
-        // 北区（田端から赤羽の先まで。縦長だから上下に余裕を持たせたわ）
-        "kita": { sw: { lat: 35.730, lng: 139.700 }, ne: { lat: 35.795, lng: 139.755 } },
-        // 荒川区（日暮里から南千住まで。横長ね）
-        "arakawa": { sw: { lat: 35.720, lng: 139.755 }, ne: { lat: 35.750, lng: 139.815 } },
-        // 台東区（上野から浅草橋まで）
-        "taitou": { sw: { lat: 35.695, lng: 139.760 }, ne: { lat: 35.735, lng: 139.810 } },
-        // 墨田区（錦糸町から向島まで）
-        "sumida": { sw: { lat: 35.680, lng: 139.790 }, ne: { lat: 35.745, lng: 139.840 } },
-        // 江東区（亀戸から若洲まで。すごく広いからかなり引いた絵になるわよ）
-        "koutou": { sw: { lat: 35.580, lng: 139.770 }, ne: { lat: 35.705, lng: 139.845 } }
-      };
+      function fitRequestedAreas() {
+        if (userMovedMap || !requestedAreas.length) return;
+        // 読み込めた区から枠を合体させるわ！ 一部が読めなくても大丈夫よ！
+        const combinedBounds = new google.maps.LatLngBounds();
+        requestedAreas.forEach(area => {
+          if (loadedAreaBounds[area]) combinedBounds.union(loadedAreaBounds[area]);
+        });
+        if (combinedBounds.isEmpty()) return;
+        const mapDiv = map.getDiv();
+        if (!mapDiv.clientWidth || !mapDiv.clientHeight) return;
+        const padding = Math.max(16, Math.min(48, Math.min(mapDiv.clientWidth, mapDiv.clientHeight) * 0.05));
+        cameraInput = false;
+        fittingBounds = true;
+        map.fitBounds(combinedBounds, padding);
+      }
 
       function applyUrlParams() {
         const urlParams = new URLSearchParams(window.location.search);
-        const areaParam = urlParams.get('area');
+        const areaParam = urlParams.get('area') || '';
+        const areas = Object.keys(regionColors);
+        // 「shibuya,minato」みたいにカンマで区切られた文字を配列にするわ！
+        const selectedAreas = [...new Set(areaParam.split(',').map(area => area.trim().toLowerCase()))]
+          .filter(area => areas.includes(area));
 
-        if (areaParam) {
-          // 「shibuya,minato」みたいにカンマで区切られた文字を配列にするわ！
-          const selectedAreas = areaParam.split(',');
-
-          // 一旦すべての区のチェックを外すわよ
-          const areaCheckboxes = [
-            "tag-minato", "tag-shibuya", "tag-shinjuku", "tag-toshima", "tag-kita", 
-            "tag-arakawa", "tag-taitou", "tag-sumida", "tag-koutou"
-          ];
-          areaCheckboxes.forEach(id => document.getElementById(id).checked = false);
-
-          // URLで指定された区のチェックを入れる！
-          selectedAreas.forEach(area => {
-            const targetId = "tag-" + area.trim();
-            if (document.getElementById(targetId)) {
-              document.getElementById(targetId).checked = true;
-            }
-          });
-
-          updateFilter();
-
-          // ★ここからが繁樹の言ってた「枠の合体」よ！
-          let minLat = 90, minLng = 180;  // 南西の最小値を探すための初期値
-          let maxLat = -90, maxLng = -180; // 北東の最大値を探すための初期値
-          let hasValidBounds = false;
-
-          selectedAreas.forEach(area => {
-            const key = area.trim();
-            if (areaBounds[key]) {
-              hasValidBounds = true;
-              const bounds = areaBounds[key];
-              // 最小の南(lat)と西(lng)を更新！
-              if (bounds.sw.lat < minLat) minLat = bounds.sw.lat;
-              if (bounds.sw.lng < minLng) minLng = bounds.sw.lng;
-              // 最大の北(lat)と東(lng)を更新！
-              if (bounds.ne.lat > maxLat) maxLat = bounds.ne.lat;
-              if (bounds.ne.lng > maxLng) maxLng = bounds.ne.lng;
-            }
-          });
-
-          // 合体させた大きな四角形にズームするわよ！
-          if (hasValidBounds) {
-            const combinedBounds = new google.maps.LatLngBounds(
-              new google.maps.LatLng(minLat, minLng), // 一番南西の点
-              new google.maps.LatLng(maxLat, maxLng)  // 一番北東の点
-            );
-            map.fitBounds(combinedBounds, { top: 20, bottom: 20, left: 20, right: 20 });
-          }
-
-          return selectedAreas; // 複数あるかもしれないから配列を返すわ！
-        }
-        return null;
+        // 有効な指定がなければ、すべての区のチェックを入れるわよ！
+        areas.forEach(area => {
+          document.getElementById('tag-' + area).checked = !selectedAreas.length || selectedAreas.includes(area);
+        });
+        ['region', 'photo', 'intersection', 'crossing'].forEach(category => {
+          document.getElementById('tag-' + category).checked = true;
+        });
+        ['restaurant', 'station'].forEach(category => {
+          document.getElementById('tag-' + category).checked = false;
+        });
+        updateFilter();
+        return selectedAreas; // 複数あるかもしれないから配列を返すわ！
       }
 
-      window.onload = initMap;
     </script>
   </body>
 </html>
